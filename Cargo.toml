@@ -1,0 +1,53 @@
+[package]
+name = "magicmtn-provider-e2b"
+version = "0.3.0"
+edition = "2024"
+license = "Apache-2.0"
+publish = false
+description = "E2B sandbox and chat inference provider for MagicMtn"
+repository = "https://github.com/useMagicMtn/provider-e2b"
+readme = "README.md"
+keywords = ["magicmtn", "e2b", "sandbox", "inference"]
+include = [
+    "/.cargo/config.toml.example",
+    "/.github/assets/*.svg",
+    "/src/*.rs",
+    "/src/e2b_bridge.py",
+    "/tests/*.py",
+    "/tests/*.rs",
+    "/Cargo.toml",
+    "/Cargo.lock",
+    "/CONTRIBUTING.md",
+    "/LICENSE",
+    "/README.md",
+    "/SDK_REVISION",
+    "/requirements.lock",
+    "/requirements.txt",
+    "/package.sh",
+    "/scripts/build-runtime.py",
+]
+
+[package.metadata.magicmtn]
+protocol-version = 4
+
+[[bin]]
+name = "magicmtn-provider-e2b"
+path = "src/main.rs"
+required-features = ["plugin"]
+
+[features]
+default = ["plugin"]
+plugin = ["dep:magicmtn-provider-framework", "tokio/macros", "tokio/rt"]
+
+[dependencies]
+magicmtn-sdk = "0.1.0"
+magicmtn-provider-framework = { version = "0.1.0", optional = true }
+anyhow = "1"
+serde_json = "1"
+tokio = { version = "1", features = ["process", "io-util", "time"] }
+uuid = { version = "1", features = ["v4"] }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt"] }
+tempfile = "3"
+magicmtn-provider-framework = { version = "0.1.0", features = ["host"] }

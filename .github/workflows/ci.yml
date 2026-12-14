@@ -1,0 +1,49 @@
+name: CI
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, ubuntu-24.04-arm, macos-15]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+        working-directory: provider
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: provider
+          persist-credentials: false
+      - name: Read SDK revision
+        id: sdk
+        run: echo "revision=$(cat SDK_REVISION)" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: useMagicMtn/magicmtn
+          ref: ${{ steps.sdk.outputs.revision }}
+          path: magicmtn
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: 1.100.0
+          components: rustfmt, clippy
+      - name: Configure SDK and Python
+        run: |
+          cp .cargo/config.toml.example .cargo/config.toml
+          python3 -m venv .tools
+          .tools/bin/python -m pip install uv==0.13.10
+          echo "$PWD/.tools/bin" >> "$GITHUB_PATH"
+          .tools/bin/uv venv --python 3.13 .venv
+          echo "$PWD/.venv/bin" >> "$GITHUB_PATH"
+          .tools/bin/uv pip install --python .venv/bin/python --require-hashes -r requirements.lock
+      - run: cargo fmt --check
+      - run: cargo clippy --locked --all-targets -- -D warnings
+      - run: cargo test --locked
+      - run: cargo check --locked --lib --no-default-features
+      - run: .venv/bin/python -m unittest discover -s tests
+      - run: ./package.sh
+      - run: cargo test --locked --test rpc native_archive -- --ignored

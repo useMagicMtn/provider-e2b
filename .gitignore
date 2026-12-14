@@ -1,0 +1,8 @@
+/target/
+/dist/
+/.venv/
+__pycache__/
+/.cargo/config.toml
+*.pyc
+.DS_Store
+/credentials.json
