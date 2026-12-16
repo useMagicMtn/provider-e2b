@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.3.1](https://github.com/useMagicMtn/provider-e2b/releases/tag/v0.3.1) - 2026-12-16
+
+- Build and test the provider with the published MagicMtn SDK and framework from crates.io. A standalone checkout now contains everything Cargo needs to resolve the pinned dependencies.
+
 ## [0.3.0](https://github.com/useMagicMtn/provider-e2b/releases/tag/v0.3.0) - 2026-12-16
 
 Run Linux computers from prepared E2B templates or connect a chat model in a separate E2B sandbox. Install with MagicMtn CLI 1.6.0 or later on Apple Silicon macOS, x86-64 Linux, or ARM64 Linux.
