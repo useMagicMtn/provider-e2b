@@ -2,10 +2,9 @@
 
 ## Set up a checkout
 
-Use Rust 1.100 with rustfmt and Clippy, Python 3.13, and uv 0.13.10. Place [Provider SDK](https://github.com/useMagicMtn/provider-sdk) beside this repository as `../provider-sdk` at the commit in [SDK_REVISION](SDK_REVISION). The Cargo patch file selects its Rust SDK and provider framework. Adjust the paths in your local copy for another layout.
+Use Rust 1.100 with rustfmt and Clippy, Python 3.13, and uv 0.13.10. Cargo downloads [magicmtn-sdk](https://crates.io/crates/magicmtn-sdk) and [magicmtn-provider-framework](https://crates.io/crates/magicmtn-provider-framework) from crates.io. Run these commands from the repository root.
 
 ```sh
-cp .cargo/config.toml.example .cargo/config.toml
 uv venv --python 3.13 .venv
 uv pip install --python .venv/bin/python --require-hashes -r requirements.lock
 . .venv/bin/activate
@@ -39,7 +38,9 @@ The RPC tests use a substitute bridge and the Python tests mock E2B. Add coverag
 
 ## Update dependencies
 
-Keep the SDK checkout and Cargo lockfile in sync. Pin direct Python dependencies in `requirements.txt`. Regenerate the hash lock with the command below, review the changes, and update the runtime import check in `scripts/build-runtime.py` when the SDK version changes.
+To upgrade the MagicMtn crates, adjust the version requirements in `Cargo.toml` as needed and run `cargo update -p magicmtn-sdk -p magicmtn-provider-framework`. Review the changes to `Cargo.lock` and run the checks above.
+
+Pin direct Python dependencies in `requirements.txt`. Regenerate the hash lock with the command below, review the changes, and update the runtime import check in `scripts/build-runtime.py` when the E2B Python SDK version changes.
 
 ```sh
 uv pip compile --universal --generate-hashes --python-version 3.13 requirements.txt -o requirements.lock

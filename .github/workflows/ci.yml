@@ -12,28 +12,16 @@ jobs:
     defaults:
       run:
         shell: bash
-        working-directory: provider
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          path: provider
-          persist-credentials: false
-      - name: Read SDK revision
-        id: sdk
-        run: echo "revision=$(cat SDK_REVISION)" >> "$GITHUB_OUTPUT"
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-        with:
-          repository: useMagicMtn/provider-sdk
-          ref: ${{ steps.sdk.outputs.revision }}
-          path: provider-sdk
           persist-credentials: false
       - uses: dtolnay/rust-toolchain@stable
         with:
           toolchain: 1.100.0
           components: rustfmt, clippy
-      - name: Configure SDK and Python
+      - name: Configure Python
         run: |
-          cp .cargo/config.toml.example .cargo/config.toml
           python3 -m venv .tools
           .tools/bin/python -m pip install uv==0.13.10
           echo "$PWD/.tools/bin" >> "$GITHUB_PATH"

@@ -9,7 +9,6 @@ repository = "https://github.com/useMagicMtn/provider-e2b"
 readme = "README.md"
 keywords = ["magicmtn", "e2b", "sandbox", "inference"]
 include = [
-    "/.cargo/config.toml.example",
     "/.github/assets/*.svg",
     "/src/*.rs",
     "/src/e2b_bridge.py",
@@ -20,7 +19,6 @@ include = [
     "/CONTRIBUTING.md",
     "/LICENSE",
     "/README.md",
-    "/SDK_REVISION",
     "/requirements.lock",
     "/requirements.txt",
     "/package.sh",
