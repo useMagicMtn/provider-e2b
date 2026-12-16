@@ -6,7 +6,7 @@ Use the [Google Rust Guide].
 
 ## Setup and commands
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for complete setup and release instructions. Local builds need the sibling `magicmtn` SDK checkout and an ignored `.cargo/config.toml` copied from `.cargo/config.toml.example`. Python tests need the pinned SDK installed from `requirements.lock` in `.venv`.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for complete setup and release instructions. Local builds need the sibling `provider-sdk` SDK checkout and an ignored `.cargo/config.toml` copied from `.cargo/config.toml.example`. Python tests need the pinned SDK installed from `requirements.lock` in `.venv`.
 
 - Build: `cargo build --locked`
 - Rust tests, including RPC dispatch: `cargo test --locked`

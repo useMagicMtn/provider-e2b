@@ -2,7 +2,7 @@
 
 ## Set up a checkout
 
-Use Rust 1.100 with rustfmt and Clippy, Python 3.13, and uv 0.13.10. Place [MagicMtn](https://github.com/useMagicMtn/magicmtn) beside this repository as `../magicmtn` at the commit in [SDK_REVISION](SDK_REVISION). The Cargo patch file selects its Rust SDK and provider framework. Adjust the paths in your local copy for another layout.
+Use Rust 1.100 with rustfmt and Clippy, Python 3.13, and uv 0.13.10. Place [Provider SDK](https://github.com/useMagicMtn/provider-sdk) beside this repository as `../provider-sdk` at the commit in [SDK_REVISION](SDK_REVISION). The Cargo patch file selects its Rust SDK and provider framework. Adjust the paths in your local copy for another layout.
 
 ```sh
 cp .cargo/config.toml.example .cargo/config.toml
