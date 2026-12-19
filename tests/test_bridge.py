@@ -141,7 +141,7 @@ class BridgeTests(TestCase):
     def test_remote_exec_wrapper_limits_output_and_reports_timeout(self):
         def run(argv, timeout_ms, limit):
             payload = base64.b64encode(json.dumps(argv).encode()).decode()
-            script = bridge.EXEC_SCRIPT.replace("cwd='/workspace'", "cwd=" + repr(os.getcwd()))
+            script = bridge.EXEC_SCRIPT.replace("cwd='/computer'", "cwd=" + repr(os.getcwd()))
             completed = subprocess.run([sys.executable, "-c", script, payload,
                                         str(timeout_ms), str(limit)], capture_output=True, text=True, check=True)
             return json.loads(completed.stdout)

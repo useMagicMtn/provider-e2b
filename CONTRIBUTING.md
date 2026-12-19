@@ -20,7 +20,7 @@ cargo build --locked
 
 Keep template mappings stable. A request uses `image:<pinned OCI reference>|<session UUID>`. Creation checks the template, session metadata, private ingress, workspace, agent, and Python. Requests with an explicit computer allocation also verify CPU, memory, and disk. Check identity again before operating on a saved sandbox. Require an explicit egress policy and reject any policy E2B cannot enforce.
 
-The default library lifetime is 300 seconds. Requested lifetimes range from 1 to 86,400 seconds, subject to E2B account limits. Execution passes literal arguments in `/workspace` and caps each output stream at 16 KiB and execution at 30 seconds. The bridge deadline is 75 seconds and the response limit is 1 MiB. If a request times out, inspect remote state before retrying. Creation uses the session UUID as its idempotency key.
+The default library lifetime is 300 seconds. Requested lifetimes range from 1 to 86,400 seconds, subject to E2B account limits. Execution passes literal arguments in `/computer` and caps each output stream at 16 KiB and execution at 30 seconds. The bridge deadline is 75 seconds and the response limit is 1 MiB. If a request times out, inspect remote state before retrying. Creation uses the session UUID as its idempotency key.
 
 Chat uses a separate model sandbox. Preserve message and tool handling, usage counts, and finish reasons when changing the response mapping.
 

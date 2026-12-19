@@ -46,7 +46,7 @@ Choose computers, chat, or both. Installing, configuring, and verifying the prov
 
 ## Configure computers
 
-Prepare an [E2B template](https://e2b.dev/docs/sandbox-template) from the OCI image you want to run. Use the `sandbox` user, a writable `/workspace`, Python 3, and an executable `/usr/local/bin/magicmtn-sandbox-agent`. For this example, allocate 2 vCPUs, 1 GiB of RAM, and 11 GiB of disk.
+Prepare an [E2B template](https://e2b.dev/docs/sandbox-template) from the OCI image you want to run. Use the `sandbox` user, a writable `/computer`, Python 3, and an executable `/usr/local/bin/magicmtn-sandbox-agent`. For this example, allocate 2 vCPUs, 1 GiB of RAM, and 11 GiB of disk.
 
 Replace the image reference with your pinned image digest and the template ID with the ID E2B returned when you built the template.
 

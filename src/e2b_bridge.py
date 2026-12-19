@@ -134,12 +134,12 @@ def create(request, key):
         raise ConfigurationError("E2B did not issue a private traffic credential")
     try:
         sandbox.commands.run(
-            "test -x /usr/local/bin/magicmtn-sandbox-agent && test -w /workspace && command -v python3 >/dev/null",
+            "test -x /usr/local/bin/magicmtn-sandbox-agent && test -w /computer && command -v python3 >/dev/null",
             timeout=8,
         )
     except CommandExitException:
         sandbox.kill(retries=0)
-        raise ConfigurationError("prepared E2B template lacks MagicMtn sandbox agent or writable /workspace") from None
+        raise ConfigurationError("prepared E2B template lacks MagicMtn sandbox agent or writable /computer") from None
     info = sandbox.get_info(retries=0)
     if info.sandbox_id != sandbox.sandbox_id or info.template_id != template or any(
         info.metadata.get(key) != value for key, value in metadata.items()
@@ -149,7 +149,7 @@ def create(request, key):
         try:
             # Filesystem capacity is rounded down to the SDK's whole GiB unit.
             size = sandbox.commands.run(
-                """python3 -c 'import os; s=os.statvfs("/workspace"); print(s.f_blocks*s.f_frsize//2**30)'""",
+                """python3 -c 'import os; s=os.statvfs("/computer"); print(s.f_blocks*s.f_frsize//2**30)'""",
                 user="sandbox", timeout=8,
             )
             if info.cpu_count != 2 or info.memory_mb != 1024 or size.stdout.strip() != "11":
@@ -202,7 +202,7 @@ def terminate(request, key):
 EXEC_SCRIPT = r"""import base64,json,os,selectors,signal,subprocess,sys,time
 argv=json.loads(base64.b64decode(sys.argv[1]))
 timeout_ms=int(sys.argv[2]); limit=int(sys.argv[3]); start=time.monotonic()
-proc=subprocess.Popen(argv,stdout=subprocess.PIPE,stderr=subprocess.PIPE,start_new_session=True,cwd='/workspace')
+proc=subprocess.Popen(argv,stdout=subprocess.PIPE,stderr=subprocess.PIPE,start_new_session=True,cwd='/computer')
 selector=selectors.DefaultSelector()
 selector.register(proc.stdout,selectors.EVENT_READ,'stdout')
 selector.register(proc.stderr,selectors.EVENT_READ,'stderr')
